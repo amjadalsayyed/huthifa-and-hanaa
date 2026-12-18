@@ -1,0 +1,324 @@
+/* ------------------------------------------------------------------
+   Scaling: the whole invitation is drawn on a 390-unit-wide phone.
+   --u is one unit. It follows the screen width up to a 480px column,
+   so a 320px iPhone SE, a 412px Android and a 430px iPhone Pro Max
+   all show exactly the same composition, just larger or smaller.
+------------------------------------------------------------------- */
+:root {
+  --col: min(100vw, 480px);
+  --u: calc(var(--col) / 390);
+  --ink: #3d2b26;
+  --ink-soft: #7a6660;
+  --sage: #6f7d60;
+  --maroon: #4a1d1d;
+  --paper: #eee8de;
+  --green: #2f5e45;
+  --ease-curtain: cubic-bezier(0.65, 0, 0.35, 1);
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  scroll-behavior: auto;
+  background: var(--green);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  font-family: 'Noto Naskh Arabic', 'Geeza Pro', 'Segoe UI', Tahoma, serif;
+  color: var(--ink);
+  /* Outside the phone column (tablets, desktop) the green linen fills the screen. */
+  overflow-x: hidden;
+}
+/* Green linen behind the column on tablets/desktop. A fixed layer (not background-attachment: fixed, which iOS ignores). */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; right: 0; bottom: 0; left: 0;
+  z-index: -1;
+  background: var(--green) url('/images/linen_green.webp') center / cover no-repeat;
+}
+
+/* While the cover is shown the page must not scroll (iOS + Android). */
+html.is-locked, html.is-locked body {
+  overflow: hidden;
+  height: 100%;
+  overscroll-behavior: none;
+}
+
+img { display: block; max-width: none; user-select: none; -webkit-user-select: none; -webkit-user-drag: none; }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap; border: 0;
+}
+
+/* ---------- Artwork pieces (see Img.astro) ---------- */
+.art {
+  width: calc(var(--u) * var(--w));
+  height: calc(var(--u) * var(--h));
+  margin-top: calc(var(--u) * var(--mt, 0));
+  object-fit: contain;
+  flex-shrink: 0;
+  transform: rotate(var(--rot, 0deg)) scaleY(var(--sy, 1));
+  /* Artwork is decoration: overlapping transparent edges must never swallow taps
+     meant for something underneath (e.g. the map link). Links around an image still work. */
+  pointer-events: none;
+}
+.art.abs {
+  position: absolute;
+  left: calc(var(--u) * var(--x));
+  top: calc(var(--u) * var(--y));
+  margin: 0;
+}
+
+/* ---------- The phone column ---------- */
+.page {
+  position: relative;
+  width: var(--col);
+  margin-left: auto;
+  margin-right: auto;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  background: var(--paper) url('/images/linen.webp') top center / 100% auto repeat-y;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.section {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ---------- Cover: green doors + wax seal ---------- */
+.cover {
+  position: fixed;
+  top: 0; right: 0; bottom: 0; left: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  pointer-events: auto;
+}
+.cover__frame {
+  position: relative;
+  width: var(--col);
+  height: 100%;
+}
+.door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  background: var(--green) url('/images/linen_green.webp') center / cover no-repeat;
+  transition: transform 1.5s var(--ease-curtain);
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.door--left  { left: 0;  box-shadow: inset -8px 0 14px rgba(0, 0, 0, 0.28); background-position: left center; }
+.door--right { right: 0; box-shadow: inset 8px 0 14px rgba(0, 0, 0, 0.38); background-position: right center; }
+
+/* On wide screens the doors fill the whole screen, not just the column. */
+@media (min-width: 481px) {
+  .cover__frame { width: 100%; }
+}
+
+.seal {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--u) * 160);
+  height: calc(var(--u) * 226);
+  margin: calc(var(--u) * -113) 0 0 calc(var(--u) * -80);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  z-index: 2;
+  transition: transform 0.5s ease, opacity 0.5s ease;
+}
+.seal img {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+  animation: seal-pulse 2.6s ease-in-out infinite;
+}
+.seal:focus-visible { outline: 3px solid #f3e7c9; outline-offset: 6px; border-radius: 50%; }
+.seal__hint {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--u) * -6);
+  transform: translate(-50%, 100%);
+  white-space: nowrap;
+  font-size: max(14px, calc(var(--u) * 16));
+  color: #f7f0dd;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  animation: hint-fade 2.6s ease-in-out infinite;
+}
+@keyframes seal-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+@keyframes hint-fade  { 0%, 100% { opacity: 0.8; } 50% { opacity: 1; } }
+
+/* Opening sequence (classes set by the script) */
+.cover.is-opening .seal { transform: scale(1.25); opacity: 0; pointer-events: none; }
+.cover.is-opening .door--left  { transform: translate3d(-102%, 0, 0); transition-delay: 0.35s; }
+.cover.is-opening .door--right { transform: translate3d(102%, 0, 0);  transition-delay: 0.35s; }
+.cover.is-gone { visibility: hidden; pointer-events: none; }
+
+/* ---------- Hero with curtains ---------- */
+.hero {
+  position: relative;
+  /* Above the next section, so the lace strip at its foot covers the top of the hanging wisteria. */
+  z-index: 1;
+  width: 100%;
+  /* Tall enough to show the whole lace strip (its band ends at ~926). */
+  height: calc(var(--u) * 930);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.curtain {
+  transform: translate3d(0, 0, 0);
+  transition: transform 2.2s var(--ease-curtain);
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  z-index: 5;
+}
+html.curtains-open .curtain--left  { transform: translate3d(calc(var(--u) * -290), 0, 0); }
+html.curtains-open .curtain--right { transform: translate3d(calc(var(--u) * 290), 0, 0); }
+
+/* ---------- Countdown ---------- */
+.countdown {
+  direction: ltr;
+  display: grid;
+  grid-template-columns: repeat(7, auto);
+  align-items: center;
+  justify-items: center;
+  column-gap: calc(var(--u) * 4);
+  margin-top: calc(var(--u) * -6);
+  font-family: 'REM', system-ui, sans-serif;
+  font-weight: 500;
+  font-size: calc(var(--u) * 38);
+  line-height: 1;
+  color: var(--sage);
+  font-variant-numeric: tabular-nums;
+}
+.countdown__num { width: calc(var(--u) * 64); text-align: center; }
+.countdown__sep { color: rgba(153, 153, 153, 0.5); width: calc(var(--u) * 14); text-align: center; }
+.countdown__labels {
+  direction: ltr;
+  display: grid;
+  grid-template-columns: repeat(4, calc(var(--u) * 64));
+  column-gap: calc(var(--u) * 22);
+  justify-items: center;
+  margin-top: calc(var(--u) * 8);
+}
+
+/* ---------- Map link ---------- */
+.map-link { display: block; margin-top: calc(var(--u) * -4); border-radius: calc(var(--u) * 6); }
+.map-link:focus-visible { outline: 3px solid var(--maroon); outline-offset: 4px; }
+.tap-arrow { animation: nudge 1.8s ease-in-out infinite; }
+@keyframes nudge {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(var(--rot, 0deg)); }
+  50%      { transform: translate3d(0, calc(var(--u) * -10), 0) rotate(var(--rot, 0deg)); }
+}
+
+/* ---------- Guestbook ---------- */
+.guestbook {
+  width: calc(var(--u) * 300);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 12);
+  margin-top: calc(var(--u) * 8);
+}
+.field {
+  width: 100%;
+  padding: calc(var(--u) * 12) calc(var(--u) * 14);
+  border: 1px solid #6b4a3a;
+  border-radius: calc(var(--u) * 10);
+  font-family: inherit;
+  /* 16px minimum stops iOS Safari from zooming into the field. */
+  font-size: max(16px, calc(var(--u) * 15));
+  color: var(--ink);
+  -webkit-appearance: none;
+  appearance: none;
+}
+.field::placeholder { color: var(--ink-soft); opacity: 1; }
+.field:focus { outline: 2px solid var(--maroon); outline-offset: 1px; }
+.field--name { min-height: calc(var(--u) * 50); background: #fbf7f1; }
+.field--msg { min-height: calc(var(--u) * 100); background: #cbc6bf; resize: vertical; }
+.gb-actions { display: flex; align-items: center; gap: 12px; }
+.btn {
+  min-height: 44px;
+  padding: 8px calc(var(--u) * 22);
+  border: 0;
+  border-radius: calc(var(--u) * 6);
+  background: var(--maroon);
+  color: #fff;
+  font-family: inherit;
+  font-size: max(15px, calc(var(--u) * 15));
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+.btn:active { transform: scale(0.97); }
+.btn:hover { background: #5e2626; }
+.btn:focus-visible { outline: 3px solid #c9a46a; outline-offset: 2px; }
+.gb-status { font-size: max(13px, calc(var(--u) * 13)); color: #8a2c2c; min-height: 1.2em; }
+.gb-list { list-style: none; margin: calc(var(--u) * 10) 0 0; padding: 0; display: flex; flex-direction: column; gap: calc(var(--u) * 14); }
+.gb-empty {
+  padding: calc(var(--u) * 18) calc(var(--u) * 16);
+  border: 1px dashed #b9a89a;
+  border-radius: calc(var(--u) * 12);
+  text-align: center;
+  font-size: max(14px, calc(var(--u) * 14));
+  color: #6b5750;
+}
+.gb-card {
+  background: #fdfaf6;
+  border: 1px solid #e6ddd2;
+  border-radius: calc(var(--u) * 12);
+  padding: calc(var(--u) * 14) calc(var(--u) * 16);
+  box-shadow: 0 1px 3px rgba(61, 43, 38, 0.08);
+  animation: card-in 0.45s ease both;
+}
+.gb-card__head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.gb-card__name { font-size: max(15px, calc(var(--u) * 16)); font-weight: 700; overflow-wrap: anywhere; word-break: break-word; }
+.gb-card__date { font-size: max(12px, calc(var(--u) * 12)); color: var(--ink-soft); flex-shrink: 0; }
+.gb-card__msg { margin: 4px 0 0; font-size: max(14px, calc(var(--u) * 14)); line-height: 1.7; white-space: pre-line; overflow-wrap: anywhere; word-break: break-word; }
+@keyframes card-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Scroll reveals (only when the script runs) ---------- */
+html.js [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+html.js [data-reveal].is-visible { opacity: 1; transform: none; }
+
+/* ---------- Reduced motion: keep the story, swap slides for soft fades ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .seal img, .seal__hint, .tap-arrow { animation: none; }
+  .door, .curtain { transition: opacity 0.8s ease; }
+  .cover.is-opening .door--left, .cover.is-opening .door--right { transform: none; opacity: 0; transition-delay: 0.2s; }
+  html.curtains-open .curtain--left, html.curtains-open .curtain--right { transform: none; opacity: 0; }
+  html.js [data-reveal] { transform: none; transition: opacity 0.6s ease; }
+  .gb-card { animation: none; }
+}

@@ -1,0 +1,50 @@
+---
+/**
+ * One piece of artwork, sized in "design units".
+ * The design is drawn on a 390-unit-wide phone. 1 unit = var(--u),
+ * which scales with the screen, so every phone shows the same layout.
+ *
+ * w, h      size in units (also used as the intrinsic size to avoid layout shift)
+ * x, y      absolute position in units (only inside a positioned parent)
+ * mt        top margin in units (negative values create the original overlaps)
+ * rot       rotation in degrees
+ * flipY     mirror top-to-bottom (e.g. hanging flowers become flowers growing upward)
+ */
+interface Props {
+  src: string;
+  alt?: string;
+  w: number;
+  h: number;
+  x?: number;
+  y?: number;
+  mt?: number;
+  rot?: number;
+  flipY?: boolean;
+  class?: string;
+  eager?: boolean;
+  reveal?: boolean;
+}
+const { src, alt = '', w, h, x, y, mt, rot, flipY = false, class: cls = '', eager = false, reveal = false } = Astro.props;
+const abs = x !== undefined && y !== undefined;
+const vars = [
+  `--w:${w}`,
+  `--h:${h}`,
+  abs ? `--x:${x};--y:${y}` : '',
+  mt !== undefined ? `--mt:${mt}` : '',
+  rot !== undefined ? `--rot:${rot}deg` : '',
+  flipY ? '--sy:-1' : '',
+].filter(Boolean).join(';');
+---
+<img
+  src={`/images/${src}.webp`}
+  alt={alt}
+  aria-hidden={alt ? undefined : 'true'}
+  width={Math.round(w * 2)}
+  height={Math.round(h * 2)}
+  loading={eager ? 'eager' : 'lazy'}
+  decoding="async"
+  draggable="false"
+  class:list={['art', abs && 'abs', cls]}
+  data-reveal={reveal ? '' : undefined}
+  style={vars}
+/>

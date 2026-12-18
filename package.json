@@ -1,0 +1,16 @@
+{
+  "name": "hudhaifa-hana-invitation",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev --host",
+    "build": "astro build",
+    "preview": "astro preview --host"
+  },
+  "dependencies": {
+    "@fontsource/noto-naskh-arabic": "^5.3.1",
+    "@fontsource/rem": "^5.3.1",
+    "astro": "^7.5.2"
+  }
+}
