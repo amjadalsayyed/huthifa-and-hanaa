@@ -6,6 +6,8 @@ export const invitation = {
   eventDate: '2026-12-25T18:30:00+03:00',
   venueName: 'قصر الأماني للاحتفالات',
   mapUrl: 'https://maps.app.goo.gl/ZKFMpx4ThydQ9CsE9',
-  // Guestbook entries are saved on each visitor's own device under this key.
-  guestbookKey: 'hh-guestbook-v1',
+  // Guestbook wishes are shared through Firebase Firestore: the same collection the first (Framer)
+  // version used, so its wishes show here too. This address is not a secret; the database's
+  // security rules decide who may read and add.
+  guestbookUrl: 'https://firestore.googleapis.com/v1/projects/wedding-guestbook-64b44/databases/(default)/documents/guestbook',
 };

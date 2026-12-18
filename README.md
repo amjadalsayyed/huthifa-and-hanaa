@@ -57,14 +57,19 @@ invitation stays a 480px column centred on the green linen.
 
 ## Guestbook: important
 
-Messages are saved with `localStorage`, **on each visitor's own phone only**. Guests do not see each
-other's messages, and you do not receive them. To collect messages for the couple, connect the form
-to a backend (for example a Google Sheet via Apps Script, Supabase, Firebase, or Netlify Forms) in
-`setupGuestbook()` in `src/scripts/main.ts`.
+Wishes are shared through **Firebase Firestore** (project `wedding-guestbook-64b44`, collection
+`guestbook`), the same collection the first Framer version used. Every guest sees every wish, and you
+can read, export or delete them in the Firebase console. The address is `guestbookUrl` in
+`src/data/invitation.ts`; the code is `setupGuestbook()` in `src/scripts/main.ts`.
+
+The site talks to Firestore with no login, so the database's **security rules** are the only thing
+protecting it. Check them in Firebase console → Firestore Database → Rules: they should allow
+reading and adding wishes, but not editing or deleting them, and must not have an expiry date
+(Firebase's "test mode" rules stop all access after 30 days).
 
 ## Tested
 
 Chromium at 320×568, 360×780, 390×844, 412×915, 430×932 (touch, mobile user agents), 820×1180 and
 1440×900: no horizontal scroll, no console errors, all images load, opening sequence and countdown
-run, guestbook validates and keeps entries after reload. Test on a real iPhone (Safari) before
+run, guestbook validates, loads the shared wishes from Firestore and shows a sent wish at the top. Test on a real iPhone (Safari) before
 sharing.

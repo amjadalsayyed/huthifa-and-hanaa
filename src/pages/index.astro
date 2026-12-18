@@ -1,153 +1,373 @@
 ---
-import '@fontsource/noto-naskh-arabic/400.css';
-import '@fontsource/noto-naskh-arabic/700.css';
-import '@fontsource/rem/500.css';
-import '../styles/global.css';
-import Img from '../components/Img.astro';
-import { invitation as inv } from '../data/invitation';
+import "@fontsource/noto-naskh-arabic/400.css";
+import "@fontsource/noto-naskh-arabic/700.css";
+import "@fontsource/rem/500.css";
+import Img from "../components/Img.astro";
+import { invitation as inv } from "../data/invitation";
+import "../styles/global.css";
 ---
+
 <!doctype html>
 <html lang="ar" dir="rtl" class="is-locked">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#2f5e45" />
-  <meta name="format-detection" content="telephone=no" />
-  <title>{inv.title}</title>
-  <meta name="description" content={inv.description} />
-  <meta property="og:title" content={inv.title} />
-  <meta property="og:description" content={inv.description} />
-  <meta property="og:image" content="/images/seal.webp" />
-  <meta property="og:type" content="website" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="preload" as="image" href="/images/linen_green.webp" />
-  <link rel="preload" as="image" href="/images/seal.webp" />
-  <script is:inline>
-    // Runs before paint: mark JS as available and always start at the top.
-    document.documentElement.classList.add('js');
-    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-  </script>
-  <noscript>
-    <style>
-      .cover { display: none !important; }
-      html.is-locked, html.is-locked body { overflow: auto !important; height: auto !important; }
-      .curtain { display: none !important; }
-    </style>
-  </noscript>
-</head>
-<body>
-  <!-- Cover: tap the seal to open -->
-  <div class="cover" id="cover">
-    <div class="cover__frame">
-      <div class="door door--left"></div>
-      <div class="door door--right"></div>
-      <button class="seal" id="seal" type="button" aria-label="افتح الدعوة">
-        <img src="/images/seal.webp" alt="" width="424" height="600" decoding="async" draggable="false" />
-        <span class="seal__hint" aria-hidden="true">اضغط لفتح الدعوة</span>
-      </button>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#2f5e45" />
+    <meta name="format-detection" content="telephone=no" />
+    <title>{inv.title}</title>
+    <meta name="description" content={inv.description} />
+    <meta property="og:title" content={inv.title} />
+    <meta property="og:description" content={inv.description} />
+    <meta property="og:image" content="/images/seal.webp" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" as="image" href="/images/linen_green.webp" />
+    <link rel="preload" as="image" href="/images/seal.webp" />
+    <script is:inline>
+      // Runs before paint: mark JS as available and always start at the top.
+      document.documentElement.classList.add("js");
+      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    </script>
+    <noscript>
+      <style>
+        .cover {
+          display: none !important;
+        }
+        html.is-locked,
+        html.is-locked body {
+          overflow: auto !important;
+          height: auto !important;
+        }
+        .curtain {
+          display: none !important;
+        }
+      </style>
+    </noscript>
+  </head>
+  <body>
+    <!-- Cover: tap the seal to open -->
+    <div class="cover" id="cover">
+      <div class="cover__frame">
+        <div class="door door--left"></div>
+        <div class="door door--right"></div>
+        <button class="seal" id="seal" type="button" aria-label="افتح الدعوة">
+          <img
+            src="/images/seal.webp"
+            alt=""
+            width="424"
+            height="600"
+            decoding="async"
+            draggable="false"
+          />
+          <!-- <span class="seal__hint" aria-hidden="true">اضغط لفتح الدعوة</span> -->
+        </button>
+      </div>
     </div>
-  </div>
 
-  <main class="page" id="page">
-    <!-- 1. Invitation with curtains -->
-    <section class="hero" aria-label="الدعوة">
-      <Img src="curtains_open" w={448} h={796} x={-29} y={-102} eager />
-      <Img src="valance" w={390} h={121} x={0} y={-19} eager />
-      <Img src="basmala" alt="بسم الله الرحمن الرحيم" w={152} h={86} x={119} y={81} eager />
-      <Img src="qal" alt="قال تعالى" w={58} h={44} x={166} y={137} eager />
-      <Img src="verse" alt="﴿ومن آياته أن خلق لكم من أنفسكم أزواجا لتسكنوا إليها وجعل بينكم مودة ورحمة إن في ذلك لآيات لقوم يتفكرون﴾" w={206} h={116} x={92} y={153} eager />
-      <Img src="heart" alt="بقلب يفيض بالحب والسعادة يتشرف بدعوتكم" w={176} h={99} x={106} y={234} eager />
-      <!-- The two fathers' names sit symmetrically, 80 units either side of the centre (195). -->
-      <Img src="sayyid" alt="السيد" w={70} h={52} x={243} y={292} eager />
-      <Img src="nasser" alt="ناصر أحمد السعيفان" w={118} h={66} x={216} y={322} eager />
-      <Img src="waw" alt="و" w={52} h={53} x={170} y={323} eager />
-      <Img src="sayyid" alt="السيد" w={70} h={52} x={82} y={293} eager />
-      <Img src="othman" alt="عثمان أحمد السيد" w={118} h={88} x={56} y={311} eager />
-      <Img src="lihudur" alt="لحضور حفل زفاف نجليهما" w={144} h={81} x={121} y={362} eager />
-      <Img src="hudhaifa" alt="حذيفة" w={140} h={105} x={125} y={411} eager />
-      <Img src="rings" w={102} h={153} x={144} y={463} eager />
-      <Img src="hana" alt="هناء" w={116} h={87} x={136} y={566} eager />
-      <!-- Bouquets stand on the lace strip; the strip comes after them so it covers their stems. -->
-      <Img src="flower_a" w={172} h={172} x={-32} y={734} />
-      <Img src="flower_c" w={192} h={192} x={224} y={736} />
-      <Img src="flower_b" w={200} h={200} x={88} y={726} />
-      <Img src="flower_strip" w={483} h={272} x={-46} y={760} />
-      <!-- Closed curtains: slide away after the doors open -->
-      <Img src="curtain_l" w={266} h={704} x={0} y={0} class="curtain curtain--left" eager />
-      <Img src="curtain_r" w={262} h={704} x={128} y={0} class="curtain curtain--right" eager />
-    </section>
+    <main class="page" id="page">
+      <!-- 1. Invitation with curtains -->
+      <section class="hero" aria-label="الدعوة">
+        <Img src="curtains_open" w={448} h={796} x={-29} y={-102} eager />
+        <Img src="valance" w={390} h={121} x={0} y={-19} eager />
+        <Img
+          src="basmala"
+          alt="بسم الله الرحمن الرحيم"
+          w={152}
+          h={86}
+          x={119}
+          y={81}
+          eager
+        />
+        <Img src="qal" alt="قال تعالى" w={58} h={44} x={166} y={137} eager />
+        <Img
+          src="verse"
+          alt="﴿ومن آياته أن خلق لكم من أنفسكم أزواجا لتسكنوا إليها وجعل بينكم مودة ورحمة إن في ذلك لآيات لقوم يتفكرون﴾"
+          w={206}
+          h={116}
+          x={92}
+          y={153}
+          eager
+        />
+        <Img
+          src="heart"
+          alt="بقلب يفيض بالحب والسعادة يتشرف بدعوتكم"
+          w={176}
+          h={99}
+          x={106}
+          y={234}
+          eager
+        />
+        <!-- The two fathers' names sit symmetrically, 80 units either side of the centre (195). -->
+        <Img src="sayyid" alt="السيد" w={70} h={52} x={243} y={292} eager />
+        <Img
+          src="nasser"
+          alt="ناصر أحمد السعيفان"
+          w={118}
+          h={66}
+          x={216}
+          y={322}
+          eager
+        />
+        <Img src="waw" alt="و" w={52} h={53} x={170} y={323} eager />
+        <Img src="sayyid" alt="السيد" w={70} h={52} x={82} y={293} eager />
+        <Img
+          src="othman"
+          alt="عثمان أحمد السيد"
+          w={118}
+          h={88}
+          x={56}
+          y={311}
+          eager
+        />
+        <Img
+          src="lihudur"
+          alt="لحضور حفل زفاف نجليهما"
+          w={144}
+          h={81}
+          x={121}
+          y={362}
+          eager
+        />
+        <Img src="hudhaifa" alt="حذيفة" w={140} h={105} x={125} y={411} eager />
+        <Img src="rings" w={102} h={153} x={144} y={463} eager />
+        <Img src="hana" alt="هناء" w={116} h={87} x={136} y={566} eager />
+        <!-- Bouquets stand on the lace strip; the strip comes after them so it covers their stems. -->
+        <Img src="flower_a" w={172} h={172} x={-32} y={734} />
+        <Img src="flower_c" w={192} h={192} x={224} y={736} />
+        <Img src="flower_b" w={200} h={200} x={88} y={726} />
+        <Img src="flower_strip" w={483} h={272} x={-46} y={760} class="lace-strip" />
+        <!-- Closed curtains: slide away after the doors open -->
+        <Img
+          src="curtain_l"
+          w={266}
+          h={704}
+          x={0}
+          y={0}
+          class="curtain curtain--left"
+          eager
+        />
+        <Img
+          src="curtain_r"
+          w={262}
+          h={704}
+          x={128}
+          y={0}
+          class="curtain curtain--right"
+          eager
+        />
+      </section>
 
-    <!-- 2. Party details -->
-    <section class="section" aria-label="معلومات الحفل">
-      <!-- Wisteria hangs from under the hero's lace strip (its top 30 units tuck behind it). -->
-      <Img src="wisteria" w={390} h={520} mt={-30} />
-      <Img src="t_info" alt="معلومات الحفل" w={224} h={126} mt={-388} reveal />
-      <Img src="t_date" alt="الجمعة 25 ديسمبر" w={168} h={95} mt={-38} reveal />
-      <Img src="t_time" alt="6:30 مساءً" w={100} h={56} mt={-30} reveal />
-      <Img src="calendar" alt="تقويم ديسمبر 2026 ويوم الجمعة 25 محدد بقلب" w={390} h={293} mt={-14} reveal />
-    </section>
+      <!-- 2. Party details -->
+      <section class="section" aria-label="معلومات الحفل">
+        <!-- Wisteria hangs from under the hero's lace strip (its top 30 units tuck behind it). -->
+        <Img src="wisteria" w={390} h={520} mt={-30} />
+        <Img
+          src="t_info"
+          alt="معلومات الحفل"
+          w={224}
+          h={126}
+          mt={-388}
+          reveal
+        />
+        <Img
+          src="t_date"
+          alt="الجمعة 25 ديسمبر"
+          w={168}
+          h={95}
+          mt={-38}
+          reveal
+        />
+        <Img src="t_time" alt="6:30 مساءً" w={100} h={56} mt={-30} reveal />
+        <Img
+          src="calendar"
+          alt="تقويم ديسمبر 2026 ويوم الجمعة 25 محدد بقلب"
+          w={390}
+          h={293}
+          mt={-14}
+          reveal
+        />
+      </section>
 
-    <!-- 3. Countdown + venue -->
-    <section class="section" aria-label="العد التنازلي ومكان الحفل" style="padding-top: calc(var(--u) * 4)">
-      <Img src="t_countdown" alt="العد التنازلي" w={170} h={96} reveal />
-      <div class="countdown" id="countdown" data-target={inv.eventDate} role="timer" aria-live="off" data-reveal>
-        <span class="countdown__num" data-unit="d">00</span><span class="countdown__sep">:</span>
-        <span class="countdown__num" data-unit="h">00</span><span class="countdown__sep">:</span>
-        <span class="countdown__num" data-unit="m">00</span><span class="countdown__sep">:</span>
-        <span class="countdown__num" data-unit="s">00</span>
-      </div>
-      <div class="countdown__labels" data-reveal>
-        <Img src="l_day" alt="يوم" w={44} h={25} />
-        <Img src="l_hour" alt="ساعة" w={44} h={25} />
-        <Img src="l_min" alt="دقيقة" w={44} h={25} />
-        <Img src="l_sec" alt="ثانية" w={44} h={25} />
-      </div>
-      <Img src="garland_rose" w={350} h={197} mt={-40} reveal />
-      <Img src="t_venue" alt="مكان الحفل والموقع" w={212} h={119} mt={-30} reveal />
-      <Img src="t_palace" alt={inv.venueName} w={124} h={70} mt={-26} reveal />
-      <a class="map-link" href={inv.mapUrl} target="_blank" rel="noopener" aria-label={`افتح موقع ${inv.venueName} على خرائط جوجل`} data-reveal>
-        <Img src="map" alt="" w={288} h={224} />
-      </a>
-      <Img src="arrow" w={108} h={108} mt={6} rot={-60} class="tap-arrow" />
-      <Img src="t_tap" alt="اضغط على الصورة" w={90} h={51} mt={-8} />
-    </section>
+      <!-- 3. Countdown + venue -->
+      <section
+        class="section"
+        aria-label="العد التنازلي ومكان الحفل"
+        style="padding-top: calc(var(--u) * 4)"
+      >
+        <Img src="t_countdown" alt="العد التنازلي" w={170} h={96} reveal />
+        <div
+          class="countdown"
+          id="countdown"
+          data-target={inv.eventDate}
+          role="timer"
+          aria-live="off"
+          data-reveal
+        >
+          <span class="countdown__num" data-unit="d">
+            00
+          </span>
+          <span class="countdown__sep">:</span>
+          <span class="countdown__num" data-unit="h">
+            00
+          </span>
+          <span class="countdown__sep">:</span>
+          <span class="countdown__num" data-unit="m">
+            00
+          </span>
+          <span class="countdown__sep">:</span>
+          <span class="countdown__num" data-unit="s">
+            00
+          </span>
+        </div>
+        <div class="countdown__labels" data-reveal>
+          <Img src="l_day" alt="يوم" w={44} h={25} />
+          <Img src="l_hour" alt="ساعة" w={44} h={25} />
+          <Img src="l_min" alt="دقيقة" w={44} h={25} />
+          <Img src="l_sec" alt="ثانية" w={44} h={25} />
+        </div>
+        <Img src="garland_rose" w={350} h={197} mt={-40} reveal />
+        <Img
+          src="t_venue"
+          alt="مكان الحفل والموقع"
+          w={212}
+          h={119}
+          mt={-30}
+          reveal
+        />
+        <Img
+          src="t_palace"
+          alt={inv.venueName}
+          w={124}
+          h={70}
+          mt={-26}
+          reveal
+        />
+        <a
+          class="map-link"
+          href={inv.mapUrl}
+          target="_blank"
+          rel="noopener"
+          aria-label={`افتح موقع ${inv.venueName} على خرائط جوجل`}
+          data-reveal
+        >
+          <Img src="map" alt="" w={288} h={224} />
+        </a>
+        <Img src="arrow" w={108} h={108} mt={6} rot={-60} class="tap-arrow" />
+        <Img src="t_tap" alt="اضغط على الصورة" w={90} h={51} mt={-8} />
+      </section>
 
-    <!-- 4. Blessing -->
-    <section class="section" aria-label="تهنئة" style="margin-top: calc(var(--u) * 10)">
-      <!-- One bouquet: flowers grow up out of the rose garland, grape vines hang below it.
+      <!-- 4. Blessing -->
+      <section
+        class="section"
+        aria-label="تهنئة"
+        style="margin-top: calc(var(--u) * 10)"
+      >
+        <!-- One bouquet: flowers grow up out of the rose garland, grape vines hang below it.
            The flipped wisteria's empty half reaches up behind the tap hint, so its stems
            end on the garland's centre line (section y ≈ 180). -->
-      <Img src="wisteria" w={390} h={520} mt={-340} flipY />
-      <Img src="wisteria_grape" w={390} h={219} mt={18} />
-      <Img src="garland_rose" w={560} h={315} mt={-390} />
-      <Img src="blessing" alt="بارك الله لهما وبارك عليهما وجمع بينهما في خير" w={390} h={293} mt={-22} reveal />
-      <Img src="fern" w={390} h={520} mt={10} reveal />
-      <Img src="garland_leaf" w={430} h={242} mt={-100} />
-      <Img src="t_guestbook" alt="سجل التهاني" w={168} h={94} mt={-64} reveal />
-    </section>
+        <Img src="wisteria" w={390} h={520} mt={-340} flipY />
+        <Img src="wisteria_grape" w={390} h={219} mt={18} />
+        <Img src="garland_rose" w={560} h={315} mt={-390} />
+        <Img
+          src="blessing"
+          alt="بارك الله لهما وبارك عليهما وجمع بينهما في خير"
+          w={390}
+          h={293}
+          mt={-22}
+          reveal
+        />
+        <Img src="fern" w={390} h={520} mt={10} reveal />
+        <Img src="garland_leaf" w={430} h={242} mt={-100} />
+        <Img
+          src="t_guestbook"
+          alt="سجل التهاني"
+          w={168}
+          h={94}
+          mt={-64}
+          reveal
+        />
+      </section>
 
-    <!-- 5. Guestbook -->
-    <section class="guestbook" aria-label="سجل التهاني">
-      <form id="gb-form" novalidate>
-        <div style="display:flex;flex-direction:column;gap:calc(var(--u) * 12)">
-          <label class="visually-hidden" for="gb-name">الاسم</label>
-          <input class="field field--name" id="gb-name" name="name" type="text" maxlength="60" autocomplete="name" placeholder="اكتب اسمك هنا*" required />
-          <label class="visually-hidden" for="gb-msg">التهنئة</label>
-          <textarea class="field field--msg" id="gb-msg" name="msg" maxlength="500" placeholder="اكتب تهنئتك للعروسين*" required></textarea>
-          <div class="gb-actions">
-            <button class="btn" type="submit">إرسال التهنئة</button>
-            <span class="gb-status" id="gb-status" role="status" aria-live="polite"></span>
+      <!-- 5. Guestbook -->
+      <section class="guestbook" aria-label="سجل التهاني">
+        <form id="gb-form" novalidate>
+          <div style="display:flex;flex-direction:column;gap:calc(var(--u) * 12)">
+            <label class="visually-hidden" for="gb-name">
+              الاسم
+            </label>
+            <input
+              class="field field--name"
+              id="gb-name"
+              name="name"
+              type="text"
+              maxlength="60"
+              autocomplete="name"
+              placeholder="اكتب اسمك هنا*"
+              required
+            />
+            <label class="visually-hidden" for="gb-msg">
+              التهنئة
+            </label>
+            <textarea
+              class="field field--msg"
+              id="gb-msg"
+              name="msg"
+              maxlength="500"
+              placeholder="اكتب تهنئتك للعروسين*"
+              required
+            ></textarea>
+            <div class="gb-actions">
+              <button class="btn" type="submit">
+                إرسال التهنئة
+              </button>
+              <span
+                class="gb-status"
+                id="gb-status"
+                role="status"
+                aria-live="polite"
+              ></span>
+            </div>
           </div>
-        </div>
-      </form>
-      <ul class="gb-list" id="gb-list" data-key={inv.guestbookKey} aria-label="التهاني">
-        <li class="gb-empty" id="gb-empty">كن أول من يكتب تهنئة للعروسين</li>
-      </ul>
-    </section>
+        </form>
+        <ul
+          class="gb-list"
+          id="gb-list"
+          data-url={inv.guestbookUrl}
+          aria-label="التهاني"
+        >
+          <li class="gb-empty" id="gb-empty">
+            كن أول من يكتب تهنئة للعروسين
+          </li>
+        </ul>
+      </section>
 
-    <Img src="trees" w={540} h={265} mt={30} />
-  </main>
+      <Img src="trees" w={540} h={265} mt={30} />
+    </main>
 
-  <script src="../scripts/main.ts"></script>
-</body>
+    <!-- Background music: starts with the seal tap (browsers block sound before a tap) and loops.
+         preload="none": nothing downloads until the guest opens the invitation. -->
+    <audio id="bg-music" src="/audio/music.mp3" loop preload="none"></audio>
+    <button
+      class="sound-toggle"
+      id="sound-toggle"
+      type="button"
+      aria-label="كتم الصوت"
+      aria-pressed="false"
+      hidden
+    >
+      <svg class="sound-toggle__icon sound-toggle__icon--on" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" />
+        <path d="M16 8.8a4.5 4.5 0 0 1 0 6.4M18.6 6.2a8.2 8.2 0 0 1 0 11.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      </svg>
+      <svg class="sound-toggle__icon sound-toggle__icon--off" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" />
+        <path d="M16.5 9.5l5 5M21.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      </svg>
+    </button>
+
+    <script src="../scripts/main.ts"></script>
+  </body>
 </html>

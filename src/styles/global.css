@@ -184,8 +184,9 @@ img { display: block; max-width: none; user-select: none; -webkit-user-select: n
 /* ---------- Hero with curtains ---------- */
 .hero {
   position: relative;
-  /* Above the next section, so the lace strip at its foot covers the top of the hanging wisteria. */
-  z-index: 1;
+  /* No z-index here: a z-index on this clipping section (with the sliding curtains inside) made
+     browsers draw the whole section shifted sideways after scrolling. The lace strip carries
+     its own z-index instead (.lace-strip below). */
   width: 100%;
   /* Tall enough to show the whole lace strip (its band ends at ~926). */
   height: calc(var(--u) * 930);
@@ -200,6 +201,8 @@ img { display: block; max-width: none; user-select: none; -webkit-user-select: n
   -webkit-backface-visibility: hidden;
   z-index: 5;
 }
+/* The lace strip at the foot of the hero sits above the next section, covering the top of its hanging wisteria. */
+.lace-strip { z-index: 1; }
 html.curtains-open .curtain--left  { transform: translate3d(calc(var(--u) * -290), 0, 0); }
 html.curtains-open .curtain--right { transform: translate3d(calc(var(--u) * 290), 0, 0); }
 
@@ -279,10 +282,30 @@ html.curtains-open .curtain--right { transform: translate3d(calc(var(--u) * 290)
   transition: transform 0.15s ease, background-color 0.2s ease;
 }
 .btn:active { transform: scale(0.97); }
+.btn:disabled { opacity: 0.6; cursor: default; transform: none; }
 .btn:hover { background: #5e2626; }
 .btn:focus-visible { outline: 3px solid #c9a46a; outline-offset: 2px; }
 .gb-status { font-size: max(13px, calc(var(--u) * 13)); color: #8a2c2c; min-height: 1.2em; }
-.gb-list { list-style: none; margin: calc(var(--u) * 10) 0 0; padding: 0; display: flex; flex-direction: column; gap: calc(var(--u) * 14); }
+/* Wishes scroll inside a box of fixed height: change the max-height number to make it taller or shorter.
+   The small padding keeps the cards' shadows from being clipped; the negative side margins keep the cards aligned with the form. */
+.gb-list {
+  list-style: none;
+  margin: calc(var(--u) * 10) -4px 0;
+  padding: 2px 4px 4px;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 14);
+  max-height: calc(var(--u) * 500);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #b9a89a transparent;
+}
+.gb-list > * { flex-shrink: 0; } /* cards keep their full height and scroll, never squash */
+/* A soft fade at the bottom says "there is more below" until the guest reaches the end. */
+.gb-list.is-scrollable:not(.is-at-end) {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - var(--u) * 28), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - var(--u) * 28), transparent);
+}
 .gb-empty {
   padding: calc(var(--u) * 18) calc(var(--u) * 16);
   border: 1px dashed #b9a89a;
@@ -304,6 +327,31 @@ html.curtains-open .curtain--right { transform: translate3d(calc(var(--u) * 290)
 .gb-card__date { font-size: max(12px, calc(var(--u) * 12)); color: var(--ink-soft); flex-shrink: 0; }
 .gb-card__msg { margin: 4px 0 0; font-size: max(14px, calc(var(--u) * 14)); line-height: 1.7; white-space: pre-line; overflow-wrap: anywhere; word-break: break-word; }
 @keyframes card-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Music mute button: bottom-right corner of the phone column ---------- */
+.sound-toggle {
+  position: fixed;
+  z-index: 40; /* above the page, below the cover (50) */
+  /* On phones the column is the screen; on wider screens stay at the column's right edge. */
+  right: calc((100vw - var(--col)) / 2 + 14px);
+  /* Clear the iPhone home bar. */
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  border: 1px solid rgba(74, 29, 29, 0.25);
+  border-radius: 50%;
+  background: rgba(251, 247, 241, 0.9);
+  color: var(--maroon);
+  box-shadow: 0 2px 8px rgba(61, 43, 38, 0.25);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.sound-toggle__icon { display: block; width: 100%; height: 100%; }
+.sound-toggle__icon--off,
+.sound-toggle.is-muted .sound-toggle__icon--on { display: none; }
+.sound-toggle.is-muted .sound-toggle__icon--off { display: block; }
+.sound-toggle:focus-visible { outline: 3px solid #c9a46a; outline-offset: 2px; }
 
 /* ---------- Scroll reveals (only when the script runs) ---------- */
 html.js [data-reveal] {
