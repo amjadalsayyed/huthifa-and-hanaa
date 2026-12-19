@@ -361,7 +361,7 @@ html.curtains-open .curtain--right { transform: translate3d(calc(var(--u) * 290)
   position: fixed;
   z-index: 40; /* same layer as the mute button, below the cover */
   left: 50%;
-  bottom: calc(10px + env(safe-area-inset-bottom, 0px)); /* bottom-aligned with the mute button */
+  bottom: calc(6px + env(safe-area-inset-bottom, 0px)); /* bottom-aligned with the mute button */
   width: 56px;
   height: 56px;
   margin-left: -28px; /* centred with a margin, so the bob animation can own transform */
