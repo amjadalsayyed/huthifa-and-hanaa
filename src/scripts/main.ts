@@ -43,8 +43,46 @@ function setupMusic(): () => void {
   };
 }
 
+/* ---------------- Scroll hint ---------------- */
+// Once the curtains are open, the embroidered arrow at the bottom says "there is more below".
+// It leaves as soon as the guest scrolls and never comes back. A tap scrolls to the party details.
+// Returns the function that shows it.
+function setupScrollHint(): () => void {
+  const hint = document.getElementById('scroll-hint') as HTMLButtonElement | null;
+  const target = document.querySelector<HTMLElement>('.scroll-target');
+  if (!hint) return () => {};
+
+  let done = false;
+  function hide() {
+    if (done) return;
+    done = true;
+    window.removeEventListener('scroll', onScroll);
+    hint!.classList.remove('is-shown');
+    window.setTimeout(() => { hint!.hidden = true; }, 600); // after the fade-out
+  }
+  function onScroll() {
+    if (window.scrollY > 40) hide();
+  }
+
+  hint.addEventListener('click', () => {
+    hide();
+    const top = target ? target.getBoundingClientRect().top + window.scrollY : window.innerHeight * 0.85;
+    window.scrollTo({ top, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+  });
+
+  return () => {
+    // Not needed if the guest is already scrolling, or if everything fits on the screen.
+    if (done || window.scrollY > 40) return;
+    if (document.documentElement.scrollHeight <= window.innerHeight + 40) return;
+    hint.hidden = false;
+    // Two frames so the browser draws it invisible first, then fades it in.
+    requestAnimationFrame(() => requestAnimationFrame(() => hint.classList.add('is-shown')));
+    window.addEventListener('scroll', onScroll, { passive: true });
+  };
+}
+
 /* ---------------- Opening: seal -> doors -> curtains ---------------- */
-function setupOpening(onOpen: () => void) {
+function setupOpening(onOpen: () => void, onOpened: () => void) {
   const cover = document.getElementById('cover');
   const seal = document.getElementById('seal');
   if (!cover || !seal) return;
@@ -71,6 +109,8 @@ function setupOpening(onOpen: () => void) {
     }, doorsTime);
     // Start watching reveals once the curtains are out of the way.
     window.setTimeout(() => startReveals(), doorsTime + curtainsTime - 900);
+    // The curtains have finished opening (they started at doorsTime - 500).
+    window.setTimeout(onOpened, doorsTime - 500 + curtainsTime);
   };
 
   seal.addEventListener('click', open);
@@ -304,6 +344,6 @@ function setupGuestbook() {
   });
 }
 
-setupOpening(setupMusic());
+setupOpening(setupMusic(), setupScrollHint());
 setupCountdown();
 setupGuestbook();

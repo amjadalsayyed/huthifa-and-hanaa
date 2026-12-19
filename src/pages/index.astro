@@ -137,7 +137,8 @@ import "../styles/global.css";
         <!-- Bouquets stand on the lace strip; the strip comes after them so it covers their stems. -->
         <Img src="flower_a" w={172} h={172} x={-32} y={734} />
         <Img src="flower_c" w={192} h={192} x={224} y={736} />
-        <Img src="flower_b" w={200} h={200} x={88} y={726} />
+        <!-- scroll-target: tapping the scroll hint lands here, on the bouquet above the party details. -->
+        <Img src="flower_b" w={200} h={200} x={88} y={726} class="scroll-target" />
         <Img src="flower_strip" w={483} h={272} x={-46} y={760} class="lace-strip" />
         <!-- Closed curtains: slide away after the doors open -->
         <Img
@@ -350,6 +351,17 @@ import "../styles/global.css";
     <!-- Background music: starts with the seal tap (browsers block sound before a tap) and loops.
          preload="none": nothing downloads until the guest opens the invitation. -->
     <audio id="bg-music" src="/audio/music.mp3" loop preload="none"></audio>
+    <!-- Scroll hint: the embroidered arrow, pointing down. Shown once the curtains have opened,
+         gone as soon as the guest scrolls; a tap scrolls to the party details. -->
+    <button
+      class="scroll-hint"
+      id="scroll-hint"
+      type="button"
+      aria-label="مرّر للأسفل لمشاهدة باقي الدعوة"
+      hidden
+    >
+      <img src="/images/arrow.webp" alt="" width="300" height="300" decoding="async" draggable="false" />
+    </button>
     <button
       class="sound-toggle"
       id="sound-toggle"

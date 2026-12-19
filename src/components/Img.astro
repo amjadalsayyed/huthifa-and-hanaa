@@ -44,7 +44,7 @@ const vars = [
   loading={eager ? 'eager' : 'lazy'}
   decoding="async"
   draggable="false"
-  class:list={['art', abs && 'abs', cls]}
+  class:list={['art', abs && 'abs', (rot !== undefined || flipY) && 'turned', cls]}
   data-reveal={reveal ? '' : undefined}
   style={vars}
 />
